@@ -15,6 +15,25 @@ UTaipei 資料探勘期末專案。以 Kaggle NYC Airbnb 2024 房源資料預測
 
 預測區間在 test 上的實際覆蓋率:80% 區間 79.2%、90% 區間 90.4%。
 
+## 應用畫面(Streamlit)
+以下為示範輸入;ID 查詢的範例房源是 test 切分中依條件挑出的第一筆,不代表整體表現。
+
+**輸入房源**(模型 B)
+
+![輸入房源](report_assets/streamlit_1_input.jpg)
+
+**預測結果**:參考價 $138、80% 區間 $94–$214;輸入刊登價 $320 超出 90% 區間,判讀為「明顯高於」,下方為 SHAP 原因(橘色推高、藍色壓低)。
+
+![預測結果](report_assets/streamlit_2_result.jpg)
+
+**以房源 ID 查詢**(模型 C;房源 3840324,有外部資料):刊登價 $120 在 80% 區間外、90% 區間內,判讀為偏低但仍屬合理。
+
+![以房源 ID 查詢](report_assets/streamlit_4_id_lookup.jpg)
+
+**異常排名**:前 300 名,可依方向、嚴重程度、房型篩選。
+
+![異常排名](report_assets/streamlit_3_anomaly.jpg)
+
 ## 專案結構
 ```
 app/               Streamlit 互動版(streamlit_app.py)與靜態 HTML 版(index.html)

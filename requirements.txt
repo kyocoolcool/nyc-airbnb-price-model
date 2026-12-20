@@ -1,0 +1,22 @@
+# 版本為開發時使用的版本(Python 3.x,macOS),以 >= 表示最低需求
+numpy>=2.5
+pandas>=3.1
+scikit-learn>=1.10
+scipy>=1.18
+lightgbm>=4.7
+catboost>=1.2
+shap>=0.54
+joblib>=1.6
+pyarrow>=26.0
+requests>=2.34
+
+# 應用介面
+streamlit>=1.68
+altair>=6.4
+
+# 圖表(EDA、SHAP 腳本)
+matplotlib>=3.11
+
+# 分群與關聯規則(scripts/02_cluster_assoc.py);開發環境未記錄版本,未指定
+seaborn
+mlxtend

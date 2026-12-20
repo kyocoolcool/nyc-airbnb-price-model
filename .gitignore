@@ -1,0 +1,19 @@
+# 系統與工具
+.DS_Store
+__pycache__/
+*.pyc
+.agents/
+.claude/
+.venv/
+venv/
+
+# 訓練暫存
+catboost_info/
+
+# 模型 B(models_no_avail/)與 C(models_external/)的 .joblib 以 Git LFS 追蹤(見 .gitattributes)。
+# 模型 A 不用於任何應用,且單檔 183 MB,整個資料夾排除。
+models/
+
+# 原始資料(來源與授權見 README,請自行下載)
+new_york_listings_2024.csv
+external/insideairbnb_nyc_2026-09-14/

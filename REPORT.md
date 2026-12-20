@@ -221,6 +221,12 @@ A 與 B 的差距很小,所以後續版本不使用 `availability_365`(它可能
 
   ![異常排名](report_assets/streamlit_3_anomaly.jpg)
 
+- **Live demo(已部署於 Streamlit Community Cloud)**:<https://nyc-airbnb-price-model-zrdr2rkjxx347gbbwhc7jb.streamlit.app>。以下兩張取自線上版(深色主題;房源 3840324,與 ③ 為同一筆),結果與本機相同:模型 C、參考價 $201、80% 區間 $121–$338、90% 區間 $105–$409,刊登價 $120 判讀為偏低但仍屬合理。
+
+  ![Live demo:以房源 ID 查詢](report_assets/live_demo_1_top.jpg)
+
+  ![Live demo:SHAP 原因](report_assets/live_demo_2_shap.jpg)
+
 - **是否接模型**:
   - **Streamlit 版即時呼叫模型**:啟動時以 `joblib` 載入模型 B(`models_no_avail/`)與模型 C(`models_external/`);使用者送出輸入後,由 `scripts/pricing.py` 的 `prep`、`predict_log`、`predict_routed` 做特徵前處理、預測與路由。SHAP 以 LightGBM 的 `pred_contrib=True` 同步計算,區間以 `app_output/interval_calib.json` 的校準值換算。輸入不同房源,結果會隨之改變。
   - **異常排名分頁不是即時計算**:讀取 `scripts/13_anomaly.py` 事先產生的 `app_output/anomaly_ranking.csv`(out-of-fold 結果)。

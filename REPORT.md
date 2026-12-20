@@ -6,6 +6,8 @@
 
 線上展示(Streamlit Cloud,閒置會休眠,首次開啟需等待):<https://nyc-airbnb-price-model-zrdr2rkjxx347gbbwhc7jb.streamlit.app>
 
+模型檔下載(Release v1.0.0,含 SHA-256 檢查碼):<https://github.com/kyocoolcool/nyc-airbnb-price-model/releases/tag/v1.0.0>
+
 ## 1. 摘要
 
 - **資料**:Kaggle「NYC Airbnb 2024」,20,758 筆房源、22 個欄位,最晚評論日為 2024-01-05。
@@ -253,7 +255,7 @@ A 與 B 的差距很小,所以後續版本不使用 `availability_365`(它可能
 - 以房東分組(group split)重新評估,檢查房東重疊造成的樂觀偏差。
 
 ## 10. 檔案對照
-完整程式碼、Streamlit 應用與安裝說明:<https://github.com/kyocoolcool/nyc-airbnb-price-model>(模型檔以 Git LFS 儲存,clone 前請先安裝 `git-lfs`)。
+完整程式碼、Streamlit 應用與安裝說明:<https://github.com/kyocoolcool/nyc-airbnb-price-model>(模型檔以 Git LFS 儲存,clone 前請先安裝 `git-lfs`)。不使用 LFS 時,可從 [Release v1.0.0](https://github.com/kyocoolcool/nyc-airbnb-price-model/releases/tag/v1.0.0) 下載模型 B、C 並放到 `models_no_avail/`、`models_external/`(檔名對照見 README)。
 
 | 路徑 | 內容 |
 |---|---|

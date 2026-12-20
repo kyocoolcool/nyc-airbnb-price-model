@@ -65,6 +65,9 @@ pip install -r requirements.txt
 ## 線上展示
 **Live demo:<https://nyc-airbnb-price-model-zrdr2rkjxx347gbbwhc7jb.streamlit.app>**(Streamlit Community Cloud,免費方案)。閒置約 12 小時會休眠,第一次打開需等待重啟與載入模型,請耐心等候。
 
+## 模型下載
+**Release v1.0.0:<https://github.com/kyocoolcool/nyc-airbnb-price-model/releases/tag/v1.0.0>**,內含模型 B、C 與 `SHA256SUMS.txt`。放置路徑與檔名對照見下方「應用需要的檔案」。
+
 ## 執行應用
 ```
 streamlit run app/streamlit_app.py

@@ -73,7 +73,10 @@ brew install git-lfs     # macOS;其他系統見官網
 git lfs install
 git clone <repo-url>
 ```
-若沒有安裝 LFS,clone 到的 `.joblib` 只是幾行文字的指標檔,應用會載入失敗。補救:安裝後在 repo 內執行 `git lfs pull`。也可以用腳本重新訓練(見下方「重現流程」)。
+若沒有安裝 LFS,clone 到的 `.joblib` 只是幾行文字的指標檔,應用會載入失敗。補救方式擇一:
+- 安裝 LFS 後在 repo 內執行 `git lfs pull`。
+- 不想裝 LFS:從 [Release v1.0.0](https://github.com/kyocoolcool/nyc-airbnb-price-model/releases/tag/v1.0.0) 下載模型檔,放到對應路徑(`price_model_B_no_avail.joblib` → `models_no_avail/price_model.joblib`,`price_model_C_external.joblib` → `models_external/price_model.joblib`),並可用 `SHA256SUMS.txt` 驗證。
+- 用腳本重新訓練(見下方「重現流程」)。
 
 ## 重現流程
 腳本用法皆寫在各檔開頭的說明。順序概要:

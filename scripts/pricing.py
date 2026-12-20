@@ -3,7 +3,27 @@ import json, numpy as np, pandas as pd, joblib
 BOOL = ["is_studio", "shared_bath", "private_bath", "is_long_term"]
 EXT_KEY = "x_accommodates"
 
-def load(d): return joblib.load(f"{d}/price_model.joblib")
+REL = "https://github.com/kyocoolcool/nyc-airbnb-price-model/releases/download/v1.0.0"
+# 資料夾 -> (Release 附件名, 位元組數, SHA-256);與 Release v1.0.0 一致
+MODEL_ASSETS = {
+    "models_no_avail": ("price_model_B_no_avail.joblib", 149719465, "caed51995456ccf8384edf8819e5b0a489c38527675070d433ceb9cfc5d30531"),
+    "models_external": ("price_model_C_external.joblib", 69035273, "0e11a1c0410b04cb0782a15a2d7c7e9097300a275e0d9a133dc8d1d6c9773af4"),
+}
+
+def ensure_model(d):
+    """模型檔不存在、或只是 Git LFS 指標檔(大小不符)時,從 GitHub Release 下載並驗證 SHA-256。"""
+    import hashlib, os, urllib.request
+    from pathlib import Path
+    path = Path(d) / "price_model.joblib"; spec = MODEL_ASSETS.get(Path(d).name)
+    if spec is None or (path.exists() and path.stat().st_size == spec[1]): return path
+    name, size, sha = spec; tmp = path.with_suffix(".part"); path.parent.mkdir(parents=True, exist_ok=True)
+    h = hashlib.sha256()
+    with urllib.request.urlopen(f"{REL}/{name}", timeout=120) as r, open(tmp, "wb") as f:
+        while chunk := r.read(1 << 20): f.write(chunk); h.update(chunk)
+    if h.hexdigest() != sha: tmp.unlink(missing_ok=True); raise RuntimeError(f"{name} 的 SHA-256 不符,已捨棄")
+    os.replace(tmp, path); return path
+
+def load(d): ensure_model(d); return joblib.load(f"{d}/price_model.joblib")
 
 def prep(df, M):
     X = df[M["features"]].copy()

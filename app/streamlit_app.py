@@ -10,7 +10,7 @@ FN = {"shared_bath": "共用衛浴", "private_bath": "私人衛浴", "room_type"
       "minimum_nights": "最短入住晚數", "is_studio": "Studio", "is_long_term": "長租型", "x_accommodates": "可容納人數", "x_n_amenities": "設施數量", "x_host_years": "房東年資", "x_host_listings": "房東房源(2026)"}
 fn = lambda f: FN.get(f, "設施:" + f[5:] if f.startswith("x_am_") else f)
 
-@st.cache_resource(show_spinner="載入模型…")
+@st.cache_resource(show_spinner="載入模型…(首次若需從 GitHub Release 下載,約需數十秒到數分鐘)")
 def load():
     MB, MC = P.load(ROOT / "models_no_avail"), P.load(ROOT / "models_external")
     calib = json.load(open(ROOT / "app_output" / "interval_calib.json"))

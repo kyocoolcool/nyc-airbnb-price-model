@@ -2,6 +2,8 @@
 
 資料探勘期末專題報告(草稿)
 
+程式碼與應用:<https://github.com/kyocoolcool/nyc-airbnb-price-model>
+
 ## 1. 摘要
 
 - **資料**:Kaggle「NYC Airbnb 2024」,20,758 筆房源、22 個欄位,最晚評論日為 2024-01-05。
@@ -243,6 +245,8 @@ A 與 B 的差距很小,所以後續版本不使用 `availability_365`(它可能
 - 以房東分組(group split)重新評估,檢查房東重疊造成的樂觀偏差。
 
 ## 10. 檔案對照
+完整程式碼、Streamlit 應用與安裝說明:<https://github.com/kyocoolcool/nyc-airbnb-price-model>(模型檔以 Git LFS 儲存,clone 前請先安裝 `git-lfs`)。
+
 | 路徑 | 內容 |
 |---|---|
 | `DATA_DICTIONARY.md` | 欄位說明 |

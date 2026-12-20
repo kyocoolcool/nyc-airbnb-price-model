@@ -1,5 +1,13 @@
 # NYC Airbnb 房東刊登價預測與應用
 
+[![License: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
+[![Data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
+[![Release](https://img.shields.io/github/v/release/kyocoolcool/nyc-airbnb-price-model)](https://github.com/kyocoolcool/nyc-airbnb-price-model/releases)
+![Python](https://img.shields.io/badge/python-3.14%20(tested)-blue.svg)
+![LightGBM](https://img.shields.io/badge/LightGBM-4.7-brightgreen.svg)
+![CatBoost](https://img.shields.io/badge/CatBoost-1.2-yellow.svg)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.68-ff4b4b.svg)
+
 UTaipei 資料探勘期末專案。以 Kaggle NYC Airbnb 2024 房源資料預測**房東刊登價**(不是成交價),並做成兩個應用:
 
 1. **定價參考區間**:給出參考價與 80% / 90% 區間(split conformal)。

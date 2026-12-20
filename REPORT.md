@@ -4,6 +4,8 @@
 
 程式碼與應用:<https://github.com/kyocoolcool/nyc-airbnb-price-model>
 
+線上展示(Streamlit Cloud,閒置會休眠,首次開啟需等待):<https://nyc-airbnb-price-model-zrdr2rkjxx347gbbwhc7jb.streamlit.app>
+
 ## 1. 摘要
 
 - **資料**:Kaggle「NYC Airbnb 2024」,20,758 筆房源、22 個欄位,最晚評論日為 2024-01-05。

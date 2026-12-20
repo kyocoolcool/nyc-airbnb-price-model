@@ -1,5 +1,6 @@
 # NYC Airbnb 房東刊登價預測與應用
 
+[![Live demo](https://img.shields.io/badge/demo-Streamlit%20Cloud-ff4b4b.svg)](https://nyc-airbnb-price-model-zrdr2rkjxx347gbbwhc7jb.streamlit.app)
 [![License: MIT](https://img.shields.io/badge/code-MIT-green.svg)](LICENSE)
 [![Data: CC BY-SA 4.0](https://img.shields.io/badge/data-CC%20BY--SA%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![Release](https://img.shields.io/github/v/release/kyocoolcool/nyc-airbnb-price-model)](https://github.com/kyocoolcool/nyc-airbnb-price-model/releases)
@@ -60,6 +61,9 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
+
+## 線上展示
+**Live demo:<https://nyc-airbnb-price-model-zrdr2rkjxx347gbbwhc7jb.streamlit.app>**(Streamlit Community Cloud,免費方案)。閒置約 12 小時會休眠,第一次打開需等待重啟與載入模型,請耐心等候。
 
 ## 執行應用
 ```
